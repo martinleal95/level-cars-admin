@@ -617,6 +617,34 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .enlace-flecha .icono { width: 18px; height: 18px; transition: transform var(--transicion); }
 .enlace-flecha:hover .icono { transform: translateX(4px); }
 
+/* Entregas: tarjetas tipo foto instantánea, levemente giradas, con desplazamiento lateral */
+.entregas-encabezado { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin-top: 80px; margin-bottom: 26px; }
+.entregas-encabezado h3 { margin: 0; text-transform: uppercase; font-stretch: 125%; }
+.entregas {
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 18px max(20px, calc((100vw - 1280px) / 2 + 32px)) 28px;
+}
+.entregas::-webkit-scrollbar { display: none; }
+.entrega {
+  flex: 0 0 min(72vw, 300px); scroll-snap-align: center; margin: 0;
+  padding: 10px 10px 14px; border-radius: 16px; background: var(--acero-50);
+  box-shadow: 0 30px 50px -25px rgb(0 0 0 / .8);
+  transform: rotate(-2deg); transition: transform 450ms var(--curva), box-shadow 450ms var(--curva);
+}
+.entrega:nth-child(even) { transform: rotate(2deg) translateY(14px); }
+.entrega:hover { transform: rotate(0) translateY(-8px) scale(1.03); box-shadow: 0 40px 60px -25px rgb(240 83 15 / .45); }
+.entrega picture { display: block; }
+.entrega img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 85%; border-radius: 10px; }
+.entrega p { margin: 12px 4px 0; font-weight: 700; color: var(--grafito-900); font-size: .98rem; }
+.entrega p span {
+  display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 999px; vertical-align: 2px;
+  background: var(--naranja-600); color: #fff; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .entregas { overflow: visible; justify-content: center; }
+  .entrega { flex-basis: 280px; }
+}
+
 .resenas-encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 72px; margin-bottom: 22px; }
 .resenas-encabezado h3 { font-size: 1.4rem; margin: 0; }
 .resenas-puntaje { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; color: var(--acero-300); }
@@ -803,6 +831,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hero__media img, .galeria__item--a img, .galeria__item--b img { transform: none !important; }
   .cinta__pista, .resenas--animada { animation: none !important; }
   .resenas-cinta { overflow-x: auto; }
+  .entrega, .entrega:nth-child(even) { transform: none !important; }
   .recorrido { height: auto !important; padding: 88px 0 !important; }
   .recorrido__fijo { position: static !important; height: auto !important; }
   .recorrido__pista { transform: none !important; flex-wrap: wrap; width: auto !important; }
