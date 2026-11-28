@@ -1,7 +1,7 @@
 /* =====================================================================
    Level Cars · Landing de tasación
-   Efectos (parallax, recorrido fijado, contadores, apariciones), cotizador rápido, formulario por pasos con
-   tacómetro, validación en tiempo real, fotos y envío.
+   Navegación, apariciones suaves, formulario por pasos con validación
+   en tiempo real, fotos y envío.
    Sin dependencias externas. Los datos a reemplazar están en js/config.js.
    ===================================================================== */
 (function () {
@@ -12,12 +12,9 @@
   var MAX_FOTOS = 8;
   var MAX_MB = 10;
   var ANIO_MAX = new Date().getFullYear() + 1;
-  var raiz = document.documentElement;
   var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var escritorio = window.matchMedia("(min-width: 1024px)");
 
-  raiz.classList.add("js");
+  document.documentElement.classList.add("js");
 
   /* ---------- WhatsApp ---------- */
   function enlaceWhatsApp(mensaje) {
@@ -31,149 +28,25 @@
   var anioActual = document.getElementById("anio-actual");
   if (anioActual) anioActual.textContent = new Date().getFullYear();
 
-  /* ---------- Entrada del hero ---------- */
-  requestAnimationFrame(function () {
-    raiz.classList.add("listo");
-    animarContadores();
-  });
-
-  /* ---------- Contadores de métricas ---------- */
-  function animarContadores() {
-    document.querySelectorAll(".contador").forEach(function (el) {
-      var hasta = Number(el.getAttribute("data-hasta"));
-      if (sinMovimiento) { el.textContent = hasta; return; }
-      var inicio = null;
-      function paso(t) {
-        if (!inicio) inicio = t;
-        var p = Math.min(1, (t - inicio) / 1600);
-        el.textContent = Math.round(hasta * (1 - Math.pow(1 - p, 4)));
-        if (p < 1) requestAnimationFrame(paso);
-      }
-      el.textContent = "0";
-      setTimeout(function () { requestAnimationFrame(paso); }, 500);
-    });
-  }
-
-  /* ---------- Menú a pantalla completa ---------- */
+  /* ---------- Navegación: línea inferior al bajar ---------- */
   var nav = document.getElementById("nav");
-  var menu = document.getElementById("menu");
-  var botonMenu = document.querySelector(".nav__menu-btn");
-  var textoMenu = botonMenu.querySelector(".nav__menu-texto");
-
-  function abrirMenu() {
-    menu.hidden = false;
-    botonMenu.setAttribute("aria-expanded", "true");
-    textoMenu.textContent = "Cerrar";
-    document.body.style.overflow = "hidden";
-    requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.add("menu--abierto"); }); });
-    setTimeout(function () { var a = menu.querySelector("a"); if (a) a.focus(); }, 300);
-  }
-  function cerrarMenu(devolverFoco) {
-    menu.classList.remove("menu--abierto");
-    botonMenu.setAttribute("aria-expanded", "false");
-    textoMenu.textContent = "Menú";
-    document.body.style.overflow = "";
-    setTimeout(function () { if (!menu.classList.contains("menu--abierto")) menu.hidden = true; }, sinMovimiento ? 0 : 650);
-    if (devolverFoco) botonMenu.focus();
-  }
-  botonMenu.addEventListener("click", function () {
-    if (botonMenu.getAttribute("aria-expanded") === "true") cerrarMenu(false); else abrirMenu();
-  });
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) cerrarMenu(false); });
-  document.addEventListener("keydown", function (e) {
-    if (botonMenu.getAttribute("aria-expanded") !== "true") return;
-    if (e.key === "Escape") return cerrarMenu(true);
-    if (e.key === "Tab") {
-      // mantiene el foco dentro del menú y el botón de cerrar
-      var focos = [botonMenu].concat(Array.prototype.slice.call(menu.querySelectorAll("a")));
-      var i = focos.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); focos[focos.length - 1].focus(); }
-      else if (!e.shiftKey && i === focos.length - 1) { e.preventDefault(); focos[0].focus(); }
-    }
-  });
-
-  /* ---------- Efectos ligados al scroll (un solo requestAnimationFrame) ---------- */
-  var barraProgreso = document.getElementById("progreso-scroll");
-  var heroImg = document.getElementById("hero-img");
-  var recorrido = document.getElementById("como-funciona");
-  var pista = document.getElementById("recorrido-pista");
-  var barraRecorrido = document.getElementById("recorrido-barra");
-  var seccionForm = document.getElementById("tasacion");
-  var parallax = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  var ultimoY = window.scrollY;
-  var pendiente = false;
-
-  function enScroll() {
-    pendiente = false;
-    var y = window.scrollY;
-    var alto = document.documentElement.scrollHeight - window.innerHeight;
-    var vh = window.innerHeight;
-    barraProgreso.style.transform = "scaleX(" + (alto > 0 ? y / alto : 0) + ")";
-
-    nav.classList.toggle("nav--solida", y > 20);
-    var menuAbierto = botonMenu.getAttribute("aria-expanded") === "true";
-    nav.classList.toggle("nav--oculta", !menuAbierto && y > ultimoY && y > vh * 0.8);
-    ultimoY = y;
-
-    if (sinMovimiento) return;
-
-    if (heroImg && y < vh * 1.2) {
-      heroImg.style.transform = "translate3d(0," + (y * 0.25) + "px,0) scale(" + (1.12 + y / vh * 0.08) + ")";
-    }
-    parallax.forEach(function (img) {
-      var caja = img.closest("figure").getBoundingClientRect();
-      if (caja.bottom < 0 || caja.top > vh) return;
-      var centro = (caja.top + caja.height / 2 - vh / 2) / vh;
-      img.style.transform = "translate3d(0," + (centro * -100 * Number(img.getAttribute("data-parallax"))) + "%,0) scale(1.18)";
-    });
-
-    // Recorrido fijado: convierte el scroll vertical en desplazamiento horizontal
-    if (escritorio.matches && !recorrido.classList.contains("sin-fijar")) {
-      var rr = recorrido.getBoundingClientRect();
-      var recorridoTotal = recorrido.offsetHeight - vh;
-      var p = Math.min(1, Math.max(0, -rr.top / recorridoTotal));
-      var sobrante = pista.scrollWidth - window.innerWidth;
-      pista.style.transform = "translate3d(" + (-sobrante * p) + "px,0,0)";
-      barraRecorrido.style.width = (p * 100) + "%";
-    } else {
-      pista.style.transform = "";
-      var rm = recorrido.getBoundingClientRect();
-      barraRecorrido.style.width = Math.min(100, Math.max(0, (vh - rm.top) / (rm.height + vh) * 160)) + "%";
-    }
-  }
-  function pedirScroll() { if (!pendiente) { pendiente = true; requestAnimationFrame(enScroll); } }
-  window.addEventListener("scroll", pedirScroll, { passive: true });
-  window.addEventListener("resize", pedirScroll);
+  function enScroll() { nav.classList.toggle("nav--solida", window.scrollY > 8); }
+  window.addEventListener("scroll", enScroll, { passive: true });
   enScroll();
 
-  /* ---------- Brillo suave que sigue al mouse en las tarjetas ---------- */
-  if (conMouse && !sinMovimiento) {
-    document.querySelectorAll("[data-brillo]").forEach(function (t) {
-      t.addEventListener("mousemove", function (e) {
-        var r = t.getBoundingClientRect();
-        t.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        t.style.setProperty("--my", (e.clientY - r.top) + "px");
-      });
-    });
-  }
-
   /* ---------- Aparición suave al hacer scroll ---------- */
-  var animables = document.querySelectorAll(".cabecera-seccion, .beneficio, .galeria__item, .tablero, .tarjeta-form, .ubicacion, .cta-final__titulo, .recorrido__cabecera");
-  var cortinas = document.querySelectorAll("[data-revelar-img]");
+  var animables = document.querySelectorAll(".cabecera, .modalidad, .proceso__foto, .proceso__texto, .tasacion__intro, .tarjeta-form, .entrega, .ubicacion__datos, .ubicacion__mapa");
   if ("IntersectionObserver" in window && !sinMovimiento) {
     var observador = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("revelar--visible"); observador.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -10% 0px" });
+    }, { rootMargin: "0px 0px -8% 0px" });
     animables.forEach(function (el, i) {
-      if (!el.hasAttribute("data-revelar-img")) el.classList.add("revelar");
-      el.style.transitionDelay = (i % 4) * 80 + "ms";
+      el.classList.add("revelar");
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
       observador.observe(el);
     });
-    cortinas.forEach(function (el) { observador.observe(el); });
-  } else {
-    cortinas.forEach(function (el) { el.classList.add("revelar--visible"); });
   }
 
   /* =====================================================================
@@ -401,56 +274,12 @@
     }
   });
 
-  /* ---------- Tacómetro: refleja cuánto del formulario está completo ---------- */
-  var tacoValor = document.getElementById("taco-valor");
-  var tacoAguja = document.getElementById("taco-aguja");
-  var tacoNumero = document.getElementById("taco-numero");
-  var tacoLeyenda = document.getElementById("taco-leyenda");
-  var LEYENDAS = [
-    [0, "Arrancá por la marca"], [30, "Vas bien, seguí"], [60, "Ya casi"], [90, "Último empujón"], [100, "¡Listo para tasar!"],
-  ];
-  var porcentajeMostrado = 0;
-  function actualizarTacometro() {
-    var nombres = Object.keys(reglas);
-    var completos = nombres.filter(function (n) { return !reglas[n](valorDe(n)); }).length;
-    var pct = Math.round(completos / nombres.length * 100);
-    tacoValor.style.strokeDashoffset = 283 - 283 * pct / 100;
-    tacoAguja.style.transform = "rotate(" + (-90 + 180 * pct / 100) + "deg)";
-    var leyenda = LEYENDAS[0][1];
-    LEYENDAS.forEach(function (l) { if (pct >= l[0]) leyenda = l[1]; });
-    tacoLeyenda.textContent = leyenda;
-    // número que sube o baja de a poco
-    var desde = porcentajeMostrado;
-    porcentajeMostrado = pct;
-    if (sinMovimiento) { tacoNumero.textContent = pct; return; }
-    var inicio = null;
-    (function animar(t) {
-      if (!t) return requestAnimationFrame(animar);
-      if (!inicio) inicio = t;
-      var p = Math.min(1, (t - inicio) / 500);
-      tacoNumero.textContent = Math.round(desde + (pct - desde) * p);
-      if (p < 1) requestAnimationFrame(animar);
-    })();
-  }
-  form.addEventListener("input", actualizarTacometro);
-  form.addEventListener("change", actualizarTacometro);
-
-  /* ---------- Cotizador rápido del hero: pasa los datos al formulario ---------- */
-  var cotizador = document.getElementById("cotizador");
-  var rapidoAnio = document.getElementById("rapido-anio");
-  rapidoAnio.addEventListener("input", function () { rapidoAnio.value = rapidoAnio.value.replace(/\D/g, "").slice(0, 4); });
-  cotizador.addEventListener("submit", function (e) {
-    e.preventDefault();
-    [["rapido-marca", "marca"], ["rapido-modelo", "modelo"], ["rapido-anio", "anio"]].forEach(function (par) {
-      var v = document.getElementById(par[0]).value.trim();
-      if (v) { form.elements[par[1]].value = v; tocados[par[1]] = true; validar(par[1]); }
+  /* ---------- Tarjetas de modalidad: preseleccionan la operación ---------- */
+  document.querySelectorAll("[data-operacion]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var opcion = form.querySelector('input[name="operacion"][value="' + a.getAttribute("data-operacion") + '"]');
+      if (opcion) { opcion.checked = true; tocados.operacion = true; validar("operacion"); }
     });
-    actualizarTacometro();
-    mostrarPaso(1, false);
-    seccionForm.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
-    // enfoca el primer dato que falta
-    var faltante = CAMPOS_PASO[1].filter(function (n) { return reglas[n](valorDe(n)); })[0] || "kilometraje";
-    setTimeout(function () { form.elements[faltante].focus({ preventScroll: true }); }, sinMovimiento ? 0 : 700);
   });
 
   /* ---------- Datos del formulario ---------- */
@@ -617,6 +446,5 @@
     form.hidden = false;
     document.querySelector(".pasos-form").hidden = false;
     mostrarPaso(1);
-    actualizarTacometro();
   });
 })();
