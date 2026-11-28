@@ -1,7 +1,6 @@
 /* =====================================================================
    Level Cars · Landing de tasación
-   Efectos (precarga, parallax, recorrido fijado, cursor, botones
-   magnéticos, contadores), cotizador rápido, formulario por pasos con
+   Efectos (parallax, recorrido fijado, contadores, apariciones), cotizador rápido, formulario por pasos con
    tacómetro, validación en tiempo real, fotos y envío.
    Sin dependencias externas. Los datos a reemplazar están en js/config.js.
    ===================================================================== */
@@ -32,33 +31,11 @@
   var anioActual = document.getElementById("anio-actual");
   if (anioActual) anioActual.textContent = new Date().getFullYear();
 
-  /* ---------- Precarga ---------- */
-  var precarga = document.getElementById("precarga");
-  var barraPrecarga = document.getElementById("precarga-progreso");
-  var arranque = Date.now();
-  function terminarPrecarga() {
-    if (raiz.classList.contains("listo")) return;
-    barraPrecarga.style.width = "100%";
-    var espera = sinMovimiento ? 0 : Math.max(0, 1300 - (Date.now() - arranque));
-    setTimeout(function () {
-      precarga.classList.add("precarga--fuera");
-      document.body.classList.remove("cargando");
-      raiz.classList.add("listo");
-      animarContadores();
-    }, espera);
-  }
-  if (sinMovimiento) {
-    precarga.hidden = true;
-  } else {
-    var avance = 0;
-    var intervalo = setInterval(function () {
-      avance = Math.min(90, avance + 12);
-      barraPrecarga.style.width = avance + "%";
-    }, 120);
-    window.addEventListener("load", function () { clearInterval(intervalo); terminarPrecarga(); });
-  }
-  // nunca más de 3,5 s aunque alguna imagen tarde
-  setTimeout(terminarPrecarga, sinMovimiento ? 0 : 3500);
+  /* ---------- Entrada del hero ---------- */
+  requestAnimationFrame(function () {
+    raiz.classList.add("listo");
+    animarContadores();
+  });
 
   /* ---------- Contadores de métricas ---------- */
   function animarContadores() {
@@ -73,7 +50,7 @@
         if (p < 1) requestAnimationFrame(paso);
       }
       el.textContent = "0";
-      setTimeout(function () { requestAnimationFrame(paso); }, 700);
+      setTimeout(function () { requestAnimationFrame(paso); }, 500);
     });
   }
 
@@ -121,7 +98,6 @@
   var recorrido = document.getElementById("como-funciona");
   var pista = document.getElementById("recorrido-pista");
   var barraRecorrido = document.getElementById("recorrido-barra");
-  var pestana = document.querySelector(".pestana");
   var seccionForm = document.getElementById("tasacion");
   var parallax = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
   var ultimoY = window.scrollY;
@@ -139,10 +115,6 @@
     nav.classList.toggle("nav--oculta", !menuAbierto && y > ultimoY && y > vh * 0.8);
     ultimoY = y;
 
-    if (pestana) {
-      var r = seccionForm.getBoundingClientRect();
-      pestana.classList.toggle("pestana--oculta", r.top < vh * 0.6 && r.bottom > vh * 0.3);
-    }
     if (sinMovimiento) return;
 
     if (heroImg && y < vh * 1.2) {
@@ -174,33 +146,8 @@
   window.addEventListener("resize", pedirScroll);
   enScroll();
 
-  /* ---------- Cursor con halo, botones magnéticos y brillo en tarjetas ---------- */
+  /* ---------- Brillo suave que sigue al mouse en las tarjetas ---------- */
   if (conMouse && !sinMovimiento) {
-    var cursor = document.getElementById("cursor");
-    var cx = -100, cy = -100, tx = -100, ty = -100;
-    document.addEventListener("mousemove", function (e) {
-      tx = e.clientX; ty = e.clientY;
-      cursor.classList.add("cursor--visible");
-      var sobre = e.target.closest("a, button, input, select, label, [data-brillo]");
-      cursor.classList.toggle("cursor--grande", !!sobre);
-    });
-    document.addEventListener("mouseleave", function () { cursor.classList.remove("cursor--visible"); });
-    (function seguir() {
-      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-      cursor.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-      requestAnimationFrame(seguir);
-    })();
-
-    document.querySelectorAll("[data-magnetico]").forEach(function (b) {
-      b.addEventListener("mousemove", function (e) {
-        var r = b.getBoundingClientRect();
-        var dx = (e.clientX - r.left - r.width / 2) * 0.25;
-        var dy = (e.clientY - r.top - r.height / 2) * 0.35;
-        b.style.transform = "translate(" + dx + "px," + dy + "px)";
-      });
-      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
-    });
-
     document.querySelectorAll("[data-brillo]").forEach(function (t) {
       t.addEventListener("mousemove", function (e) {
         var r = t.getBoundingClientRect();
@@ -227,23 +174,6 @@
     cortinas.forEach(function (el) { observador.observe(el); });
   } else {
     cortinas.forEach(function (el) { el.classList.add("revelar--visible"); });
-  }
-
-  /* ---------- Reseñas en cinta infinita (se duplican para el bucle) ---------- */
-  var listaResenas = document.getElementById("resenas");
-  if (listaResenas && !sinMovimiento) {
-    Array.prototype.slice.call(listaResenas.children).forEach(function (li) {
-      var copia = li.cloneNode(true);
-      copia.setAttribute("aria-hidden", "true");
-      listaResenas.appendChild(copia);
-    });
-    // con pocas reseñas, se repite otra vez para cubrir pantallas anchas
-    if (listaResenas.children.length < 8) {
-      Array.prototype.slice.call(listaResenas.children).forEach(function (li) {
-        var copia = li.cloneNode(true); copia.setAttribute("aria-hidden", "true"); listaResenas.appendChild(copia);
-      });
-    }
-    listaResenas.classList.add("resenas--animada");
   }
 
   /* =====================================================================

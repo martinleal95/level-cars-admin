@@ -44,27 +44,11 @@
   }
   </script>
 </head>
-<body class="cargando">
+<body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-  <!-- Pantalla de carga: el isotipo se dibuja y la barra se llena (se omite con movimiento reducido) -->
-  <div class="precarga" id="precarga" aria-hidden="true">
-    <div class="precarga__centro">
-      <svg class="precarga__iso" viewBox="0 0 810 1168">
-        <polygon points="0,690 0,0 204,177 204,660 403,596 575,746 206,870"/>
-        <polygon points="229,445 603,319 810,500 810,1168 600,986 600,533 403,596"/>
-      </svg>
-      <div class="precarga__barra"><span id="precarga-progreso"></span></div>
-      <p class="precarga__texto">LEVEL <b>CARS</b></p>
-    </div>
-  </div>
 
   <!-- Barra de progreso de lectura -->
   <div class="progreso-scroll" id="progreso-scroll" aria-hidden="true"></div>
-  <!-- Textura de grano sutil sobre toda la página -->
-  <div class="grano" aria-hidden="true"></div>
-  <!-- Cursor con halo (solo escritorio con mouse) -->
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <!-- =========================================================
        1. NAVBAR + MENÚ A PANTALLA COMPLETA
@@ -80,7 +64,7 @@
         <a href="#ubicacion">Ubicación</a>
       </nav>
       <div class="nav__acciones">
-        <a class="btn btn--primario btn--chico nav__cta" href="#tasacion" data-magnetico>Cotizar mi auto</a>
+        <a class="btn btn--primario btn--chico nav__cta" href="#tasacion">Cotizar mi auto</a>
         <button class="nav__menu-btn" type="button" aria-controls="menu" aria-expanded="false">
           <span class="nav__menu-texto">Menú</span>
           <span class="nav__menu-lineas" aria-hidden="true"><span></span><span></span></span>
@@ -146,7 +130,7 @@
             <label for="rapido-anio">Año</label>
             <input id="rapido-anio" type="text" inputmode="numeric" placeholder="2020" maxlength="4">
           </div>
-          <button class="btn btn--primario cotizador__btn" type="submit" data-magnetico>
+          <button class="btn btn--primario cotizador__btn" type="submit">
             Cotizar
             <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
@@ -396,7 +380,7 @@
 
               <div class="paso-form__nav paso-form__nav--doble">
                 <button class="btn btn--fantasma" type="button" data-anterior="2">Volver</button>
-                <button class="btn btn--primario btn--grande" type="submit" id="btn-enviar" data-magnetico>
+                <button class="btn btn--primario btn--grande" type="submit" id="btn-enviar">
                   <span class="btn__texto">Solicitar Tasación Gratuita</span>
                   <span class="btn__cargando" aria-hidden="true"></span>
                 </button>
@@ -549,44 +533,6 @@
           <p><span>Entrega</span> Volkswagen Polo</p>
         </li>
       </ul>
-
-      <!-- Reseñas en movimiento. REEMPLAZAR por reseñas REALES de Google (nombre, fecha y texto
-           tal cual figuran). Estas tres son de EJEMPLO y no deben publicarse. -->
-      <div class="contenedor resenas-encabezado">
-        <h3>Lo que dicen nuestros clientes</h3>
-        <p class="resenas-puntaje"><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span> 5,0 en Google</p>
-      </div>
-      <div class="resenas-cinta">
-        <ul class="resenas" id="resenas">
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">MG</span>
-              <div><p class="resena__nombre">Mariana G.</p><p class="resena__fecha">Hace 2 semanas</p></div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Vendí mi Gol Trend en el día. Me pasaron la tasación por WhatsApp a la mañana y a la tarde ya tenía la plata. Súper prolijos con los papeles.</p>
-          </li>
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">LR</span>
-              <div><p class="resena__nombre">Lucas R.</p><p class="resena__fecha">Hace 1 mes</p></div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Dejé mi camioneta en consignación y la vendieron mejor de lo que esperaba. Me tuvieron al tanto de cada consulta. Muy recomendables.</p>
-          </li>
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">SP</span>
-              <div><p class="resena__nombre">Silvia P.</p><p class="resena__fecha">Hace 2 meses</p></div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Entregué mi auto como parte de pago y se encargaron de toda la transferencia. Atención de diez, trato claro y sin vueltas.</p>
-          </li>
-        </ul>
-      </div>
     </section>
 
     <!-- =========================================================
@@ -595,7 +541,7 @@
     <section class="cta-final" aria-labelledby="cta-titulo">
       <div class="contenedor">
         <h2 id="cta-titulo" class="cta-final__titulo">¿Listo para<br><span class="naranja">vender?</span></h2>
-        <a class="btn btn--primario btn--grande" href="#tasacion" data-magnetico>Quiero cotizar mi auto ahora
+        <a class="btn btn--primario btn--grande" href="#tasacion">Quiero cotizar mi auto ahora
           <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
@@ -662,9 +608,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Pestaña lateral fija para cotizar (escritorio) -->
-  <a class="pestana" href="#tasacion">Cotizá tu auto</a>
 
   <!-- =========================================================
        8. BOTÓN FLOTANTE DE WHATSAPP
