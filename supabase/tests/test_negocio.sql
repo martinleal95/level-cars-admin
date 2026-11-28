@@ -368,6 +368,31 @@ select pg_temp.check((select count(*) from public.movimientos m join public.moti
 select pg_temp.check((select count(*) from public.movimientos m join public.motivos_caja mc on mc.id = m.motivo_id
   where m.operacion_id = :op_fun and mc.codigo = 'comision_pagada' and m.medio = 'efectivo' and m.monto = 50) = 1, 'comisión sin elegir queda en efectivo');
 
+-- ================= 9. Solicitudes de tasación desde la web (migración 0015) =================
+reset role;
+set local role anon;
+select public.solicitar_tasacion('Fiat', 'Cronos', 2020, '1.3 Drive', 45000, 'manual', 'muy_bueno',
+  'venta_directa', 'Juan Pérez', 'Yerba Buena', '+54 9 381 555-1234', 2);
+select pg_temp.esperar_error('select * from public.solicitudes_tasacion', 'permission denied');
+select pg_temp.esperar_error($q$insert into public.solicitudes_tasacion (marca) values ('x')$q$, 'permission denied');
+select pg_temp.esperar_error($q$select public.solicitar_tasacion('Fiat','Uno',2020,null,1,'manual','excelente','venta_directa','Ana López','Tafí','123',0)$q$, 'WhatsApp inválido');
+select pg_temp.esperar_error($q$select public.solicitar_tasacion('Fiat','Uno',1900,null,1,'manual','excelente','venta_directa','Ana López','Tafí','3815550000',0)$q$, 'Año inválido');
+select pg_temp.esperar_error($q$select public.solicitar_tasacion('Fiat','Uno',2020,null,1,'cvt','excelente','venta_directa','Ana López','Tafí','3815550000',0)$q$, 'check constraint');
+select public.solicitar_tasacion('Fiat', 'Cronos', 2020, null, 45000, 'manual', 'muy_bueno', 'venta_directa', 'Juan Pérez', 'Yerba Buena', '5493815551234', 0);
+select public.solicitar_tasacion('Fiat', 'Cronos', 2020, null, 45000, 'manual', 'muy_bueno', 'venta_directa', 'Juan Pérez', 'Yerba Buena', '5493815551234', 0);
+select pg_temp.esperar_error($q$select public.solicitar_tasacion('Fiat','Cronos',2020,null,45000,'manual','muy_bueno','venta_directa','Juan Pérez','Yerba Buena','5493815551234',0)$q$, 'Ya recibimos');
+reset role;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.check((select count(*) from public.solicitudes_tasacion) = 0, 'intruso no ve solicitudes');
+reset role;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
+select pg_temp.check((select count(*) from public.solicitudes_tasacion where whatsapp = '5493815551234') = 3, 'admin ve solicitudes con número normalizado');
+update public.solicitudes_tasacion set seguimiento = 'contactada' where whatsapp = '5493815551234';
+select pg_temp.check((select count(*) from public.solicitudes_tasacion where seguimiento = 'contactada') = 3, 'admin actualiza el seguimiento');
+select pg_temp.esperar_error($q$delete from public.solicitudes_tasacion$q$, 'permission denied');
+
 -- Auditoría registrada
 select pg_temp.check((select count(*) from public.auditoria) > 20, 'auditoría registrada');
 
