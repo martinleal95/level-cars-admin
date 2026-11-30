@@ -1,7 +1,7 @@
 /* =====================================================================
    Level Cars · Landing de tasación
-   Navegación, apariciones suaves, formulario por pasos con validación
-   en tiempo real, fotos y envío.
+   Navegación, apariciones suaves, formulario corto en dos pasos
+   (auto y precio pedido, después contacto), validación en tiempo real y envío.
    Sin dependencias externas. Los datos a reemplazar están en js/config.js.
    ===================================================================== */
 (function () {
@@ -9,8 +9,6 @@
 
   var CONFIG = window.LEVEL_CARS || {};
   var ENVIO = CONFIG.ENVIO || { modo: "whatsapp" };
-  var MAX_FOTOS = 8;
-  var MAX_MB = 10;
   var ANIO_MAX = new Date().getFullYear() + 1;
   var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -23,7 +21,12 @@
   }
   document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
     a.href = enlaceWhatsApp();
-    if (a.hasAttribute("data-telefono") && CONFIG.TELEFONO_VISIBLE) a.textContent = CONFIG.TELEFONO_VISIBLE;
+  });
+  /* Botón de llamada: usa el mismo número que WhatsApp */
+  var numeroTel = String(CONFIG.WHATSAPP_NUMERO || "").replace(/\D/g, "");
+  document.querySelectorAll("[data-llamar]").forEach(function (a) { if (numeroTel) a.href = "tel:+" + numeroTel; });
+  document.querySelectorAll("[data-telefono-texto]").forEach(function (s) {
+    if (CONFIG.TELEFONO_VISIBLE) s.textContent = CONFIG.TELEFONO_VISIBLE;
   });
   var anioActual = document.getElementById("anio-actual");
   if (anioActual) anioActual.textContent = new Date().getFullYear();
@@ -35,7 +38,7 @@
   enScroll();
 
   /* ---------- Aparición suave al hacer scroll ---------- */
-  var animables = document.querySelectorAll(".cabecera, .modalidad, .proceso__foto, .proceso__texto, .tasacion__intro, .tarjeta-form, .entrega, .ubicacion__datos, .ubicacion__mapa");
+  var animables = document.querySelectorAll(".cabecera, .caso, .proceso__foto, .proceso__texto, .contacto__datos, .contacto__foto");
   if ("IntersectionObserver" in window && !sinMovimiento) {
     var observador = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
@@ -57,13 +60,17 @@
   var btnEnviar = document.getElementById("btn-enviar");
   var errorGeneral = document.getElementById("form-error");
   var exito = document.getElementById("exito");
-  var fotos = []; // archivos elegidos (File)
 
   /* Formato de miles en el kilometraje: 45000 -> 45.000 */
   var km = document.getElementById("kilometraje");
   km.addEventListener("input", function () {
     var digitos = km.value.replace(/\D/g, "").slice(0, 7);
     km.value = digitos ? Number(digitos).toLocaleString("es-AR") : "";
+  });
+  var precio = document.getElementById("precio");
+  precio.addEventListener("input", function () {
+    var digitos = precio.value.replace(/\D/g, "").slice(0, 11);
+    precio.value = digitos ? Number(digitos).toLocaleString("es-AR") : "";
   });
   var anio = document.getElementById("anio");
   anio.addEventListener("input", function () { anio.value = anio.value.replace(/\D/g, "").slice(0, 4); });
@@ -93,25 +100,25 @@
     },
     kilometraje: function (v) {
       var d = soloDigitos(v);
-      if (!d) return "Indicá los kilómetros (aproximado está bien).";
-      return Number(d) > 2000000 ? "Revisá el kilometraje." : "";
+      return d && Number(d) > 2000000 ? "Revisá el kilometraje." : "";
     },
-    transmision: function (v) { return v ? "" : "Elegí el tipo de transmisión."; },
-    estado_general: function (v) { return v ? "" : "Elegí el estado general del auto."; },
-    operacion: function (v) { return v ? "" : "Elegí cómo querés vender tu auto."; },
+    precio: function (v) {
+      var d = soloDigitos(v);
+      if (!d || Number(d) < 1) return "Contanos cuánto pedís (aproximado está bien).";
+      return Number(d) > 10000000000 ? "Revisá el precio." : "";
+    },
     nombre: function (v) {
       v = v.trim();
       if (v.length < 3) return "Escribí tu nombre completo.";
       return /\d/.test(v) ? "El nombre no debería tener números." : "";
     },
-    localidad: function (v) { return v.trim().length < 2 ? "Indicá tu localidad." : ""; },
     whatsapp: function (v) {
       if (!soloDigitos(v)) return "Necesitamos tu WhatsApp para enviarte la tasación.";
       return normalizarWhatsApp(v) ? "" : "Revisá el número: código de área + número, sin 0 ni 15 (10 dígitos).";
     },
   };
 
-  var IDS_ERROR = { estado_general: "estado-error", operacion: "operacion-error" };
+  var IDS_ERROR = {};
 
   function valorDe(nombre) {
     var el = form.elements[nombre];
@@ -155,71 +162,10 @@
     });
   });
 
-  /* ---------- Fotos: arrastrar y soltar con miniaturas ---------- */
-  var inputFotos = document.getElementById("fotos");
-  var zona = document.getElementById("subida");
-  var lista = document.getElementById("miniaturas");
-  var errorFotos = document.getElementById("fotos-error");
-
-  function agregarFotos(archivos) {
-    var rechazadas = 0;
-    Array.prototype.forEach.call(archivos, function (f) {
-      if (fotos.length >= MAX_FOTOS) { rechazadas++; return; }
-      if (!/^image\//.test(f.type) || f.size > MAX_MB * 1024 * 1024) { rechazadas++; return; }
-      fotos.push(f);
-    });
-    errorFotos.textContent = rechazadas
-      ? "Algunas fotos no se agregaron (máximo " + MAX_FOTOS + ", solo imágenes de hasta " + MAX_MB + " MB)."
-      : "";
-    pintarMiniaturas();
-  }
-
-  function pintarMiniaturas() {
-    lista.querySelectorAll("img").forEach(function (img) { URL.revokeObjectURL(img.src); });
-    lista.textContent = "";
-    fotos.forEach(function (f, i) {
-      var li = document.createElement("li");
-      li.className = "miniatura";
-      var img = document.createElement("img");
-      img.src = URL.createObjectURL(f);
-      img.alt = "Foto " + (i + 1);
-      var quitar = document.createElement("button");
-      quitar.type = "button";
-      quitar.setAttribute("aria-label", "Quitar foto " + (i + 1));
-      var x = document.createElement("span");
-      x.setAttribute("aria-hidden", "true");
-      x.textContent = "×";
-      quitar.appendChild(x);
-      quitar.addEventListener("click", function () {
-        fotos.splice(i, 1);
-        pintarMiniaturas();
-        inputFotos.focus();
-      });
-      li.appendChild(img);
-      li.appendChild(quitar);
-      lista.appendChild(li);
-    });
-  }
-
-  inputFotos.addEventListener("change", function () {
-    agregarFotos(inputFotos.files);
-    inputFotos.value = ""; // permite volver a elegir la misma foto
-  });
-  ["dragenter", "dragover"].forEach(function (ev) {
-    zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.add("subida--arrastrando"); });
-  });
-  ["dragleave", "drop"].forEach(function (ev) {
-    zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.remove("subida--arrastrando"); });
-  });
-  zona.addEventListener("drop", function (e) {
-    if (e.dataTransfer && e.dataTransfer.files) agregarFotos(e.dataTransfer.files);
-  });
-
   /* ---------- Formulario por pasos ---------- */
   var CAMPOS_PASO = {
-    1: ["marca", "modelo", "anio", "kilometraje", "transmision"],
-    2: ["estado_general", "operacion"],
-    3: ["nombre", "localidad", "whatsapp"],
+    1: ["marca", "modelo", "anio", "kilometraje", "precio"],
+    2: ["nombre", "whatsapp"],
   };
   var pasoActual = 1;
   var indicadores = document.querySelectorAll("[data-paso-indicador]");
@@ -268,54 +214,39 @@
   });
   // Enter en un campo de texto avanza de paso en vez de enviar
   form.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && pasoActual < 3 && e.target.tagName === "INPUT") {
+    if (e.key === "Enter" && pasoActual < 2 && e.target.tagName === "INPUT" && e.target.type !== "radio") {
       e.preventDefault();
       if (validarPaso(pasoActual)) mostrarPaso(pasoActual + 1);
     }
   });
 
-  /* ---------- Tarjetas de modalidad: preseleccionan la operación ---------- */
-  document.querySelectorAll("[data-operacion]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var opcion = form.querySelector('input[name="operacion"][value="' + a.getAttribute("data-operacion") + '"]');
-      if (opcion) { opcion.checked = true; tocados.operacion = true; validar("operacion"); }
-    });
-  });
-
   /* ---------- Datos del formulario ---------- */
-  var ETIQUETAS = {
-    manual: "Manual", automatica: "Automática",
-    excelente: "Excelente", muy_bueno: "Muy bueno", con_detalles: "Con detalles",
-    venta_directa: "Venta directa", consignacion: "Consignación", parte_de_pago: "Parte de pago",
-  };
-
   function leerDatos() {
+    var km = soloDigitos(valorDe("kilometraje"));
     return {
       marca: valorDe("marca").trim(),
       modelo: valorDe("modelo").trim(),
       anio: Number(valorDe("anio")),
-      version: valorDe("version").trim(),
-      kilometraje: Number(soloDigitos(valorDe("kilometraje"))),
-      transmision: valorDe("transmision"),
-      estado_general: valorDe("estado_general"),
-      operacion: valorDe("operacion"),
+      kilometraje: km ? Number(km) : null,
+      precio_pedido: Number(soloDigitos(valorDe("precio"))),
+      moneda: valorDe("moneda") === "ARS" ? "ARS" : "USD",
       nombre: valorDe("nombre").trim(),
-      localidad: valorDe("localidad").trim(),
       whatsapp: normalizarWhatsApp(valorDe("whatsapp")),
-      cantidad_fotos: fotos.length,
     };
   }
 
-  function mensajeResumen(d, conFotos) {
+  function precioTexto(d) {
+    return (d.moneda === "USD" ? "US$ " : "$ ") + d.precio_pedido.toLocaleString("es-AR");
+  }
+
+  function mensajeResumen(d) {
     var lineas = [
-      "Hola Level Cars, quiero cotizar mi auto:",
-      "• " + d.marca + " " + d.modelo + (d.version ? " " + d.version : "") + " " + d.anio,
-      "• " + d.kilometraje.toLocaleString("es-AR") + " km · " + ETIQUETAS[d.transmision],
-      "• Estado: " + ETIQUETAS[d.estado_general],
-      "• Quiero: " + ETIQUETAS[d.operacion],
-      "• " + d.nombre + " (" + d.localidad + ")",
+      "Hola Level Cars, quiero vender mi auto:",
+      "• " + d.marca + " " + d.modelo + " " + d.anio,
     ];
-    if (conFotos) lineas.push("Te mando las fotos por acá.");
+    if (d.kilometraje != null) lineas.push("• " + d.kilometraje.toLocaleString("es-AR") + " km");
+    lineas.push("• Pido " + precioTexto(d));
+    lineas.push("• Soy " + d.nombre);
     return lineas.join("\n");
   }
 
@@ -327,10 +258,9 @@
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: clave, Authorization: "Bearer " + clave },
       body: JSON.stringify({
-        p_marca: d.marca, p_modelo: d.modelo, p_anio: d.anio, p_version: d.version,
-        p_kilometraje: d.kilometraje, p_transmision: d.transmision, p_estado_general: d.estado_general,
-        p_operacion: d.operacion, p_nombre: d.nombre, p_localidad: d.localidad,
-        p_whatsapp: d.whatsapp, p_cantidad_fotos: d.cantidad_fotos,
+        p_marca: d.marca, p_modelo: d.modelo, p_anio: d.anio, p_version: null,
+        p_kilometraje: d.kilometraje, p_precio_pedido: d.precio_pedido, p_moneda: d.moneda,
+        p_nombre: d.nombre, p_whatsapp: d.whatsapp,
       }),
     }).then(function (r) {
       if (r.ok) return;
@@ -344,7 +274,6 @@
   function enviarEndpoint(d) {
     var datos = new FormData();
     Object.keys(d).forEach(function (k) { datos.append(k, d[k] == null ? "" : d[k]); });
-    fotos.forEach(function (f) { datos.append("fotos", f, f.name); });
     return fetch(ENVIO.endpointUrl, { method: "POST", body: datos, headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error(""); });
   }
@@ -359,15 +288,15 @@
     document.getElementById("exito-nombre").textContent = d.nombre.split(" ")[0];
     document.getElementById("exito-auto").textContent = d.marca + " " + d.modelo + " " + d.anio;
     var botonWA = document.getElementById("exito-whatsapp");
-    botonWA.href = enlaceWhatsApp(mensajeResumen(d, true));
+    botonWA.href = enlaceWhatsApp(mensajeResumen(d) + "\nTe mando fotos por acá.");
     document.getElementById("exito-whatsapp-texto").textContent = modoWhatsApp
       ? "Abrir WhatsApp de nuevo"
-      : (fotos.length ? "Enviar mis fotos por WhatsApp" : "Sumar fotos por WhatsApp (opcional)");
+      : "Mandanos fotos por WhatsApp";
     form.hidden = true;
     document.querySelector(".pasos-form").hidden = true;
     exito.hidden = false;
     exito.focus({ preventScroll: true });
-    document.getElementById("tasacion").scrollIntoView({ block: "start" });
+    document.getElementById("tarjeta-form").scrollIntoView({ block: "center" });
   }
 
   function mostrarErrorGeneral(texto, d) {
@@ -376,7 +305,7 @@
       ? texto + " También podés "
       : "No pudimos enviar la solicitud. Revisá tu conexión e intentá de nuevo, o ";
     var a = document.createElement("a");
-    a.href = enlaceWhatsApp(mensajeResumen(d, fotos.length > 0));
+    a.href = enlaceWhatsApp(mensajeResumen(d));
     a.target = "_blank";
     a.rel = "noopener";
     a.textContent = "mandanos los datos por WhatsApp";
@@ -414,7 +343,7 @@
     // Sin backend configurado: se abre WhatsApp con los datos (dentro del clic,
     // para que el navegador no bloquee la ventana).
     if (!configurado()) {
-      window.open(enlaceWhatsApp(mensajeResumen(d, fotos.length > 0)), "_blank", "noopener");
+      window.open(enlaceWhatsApp(mensajeResumen(d)), "_blank", "noopener");
       mostrarExito(d, true);
       return;
     }
@@ -429,14 +358,12 @@
       .then(function () {
         btnEnviar.classList.remove("btn--cargando");
         btnEnviar.disabled = false;
-        btnEnviar.querySelector(".btn__texto").textContent = "Solicitar Tasación Gratuita";
+        btnEnviar.querySelector(".btn__texto").textContent = "Quiero vender mi auto";
       });
   });
 
   document.getElementById("btn-otra").addEventListener("click", function () {
     form.reset();
-    fotos = [];
-    pintarMiniaturas();
     tocados = {};
     form.querySelectorAll(".campo--valido, .campo--invalido").forEach(function (c) {
       c.classList.remove("campo--valido", "campo--invalido");
