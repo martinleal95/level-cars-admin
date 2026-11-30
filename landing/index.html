@@ -3,31 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vendé tu auto en Tucumán · Tasación en el día | Level Cars</title>
-  <meta name="description" content="Vendé o entregá tu auto en Level Cars, San Miguel de Tucumán. Tasamos tu vehículo en el día, nos encargamos de la gestoría y te ofrecemos pago inmediato o consignación.">
+  <title>¿Querés vender tu auto? · Level Cars Tucumán</title>
+  <meta name="description" content="Vendé tu auto en Level Cars, San Miguel de Tucumán. Contanos qué auto tenés, de qué año y cuánto pedís, y te respondemos por WhatsApp en el día.">
   <meta name="theme-color" content="#0d0e11">
   <!-- REEMPLAZAR: dominio definitivo de la web -->
-  <link rel="canonical" href="https://levelcars.com.ar/">
+  <link rel="canonical" href="https://level-cars-web.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:title" content="Vendé tu auto rápido, seguro y al mejor valor | Level Cars">
-  <meta property="og:description" content="Tasación en el día, gestoría propia y pago inmediato o consignación. Mendoza 1721, San Miguel de Tucumán.">
+  <meta property="og:title" content="¿Querés vender tu auto? | Level Cars">
+  <meta property="og:description" content="Contanos qué auto tenés y cuánto pedís. Te respondemos por WhatsApp en el día. Mendoza 1721, San Miguel de Tucumán.">
   <meta property="og:image" content="img/salon-fachada.jpg">
   <link rel="icon" href="img/level-cars_isotipo_color-para-fondo-oscuro.svg" type="image/svg+xml">
 
-  <!-- Tipografías de la marca (las mismas del panel): Montserrat para títulos, Inter para textos -->
+  <!-- Tipografías: Archivo expandida (eco de las letras anchas del logo) para títulos e Inter para textos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="img/salon-fachada.webp" type="image/webp">
   <link rel="stylesheet" href="css/estilos.css">
 
-  <!-- Datos configurables (WhatsApp, envío del formulario). Ver js/config.js -->
+  <!-- Datos configurables (WhatsApp, teléfono, envío del formulario). Ver js/config.js -->
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
 
-  <!-- Datos estructurados para Google (REEMPLAZAR teléfono y horarios reales) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,147 +47,54 @@
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <!-- =========================================================
-       1. NAVBAR
+       NAVEGACIÓN
        ========================================================= -->
   <header class="nav" id="nav">
     <div class="contenedor nav__fila">
-      <a class="nav__logo" href="#inicio" aria-label="Level Cars, ir al inicio">
-        <img src="img/level-cars_una-linea_color-para-fondo-oscuro.svg" alt="Level Cars" width="212" height="28">
+      <a class="nav__logo" href="#vender" aria-label="Level Cars, ir al inicio">
+        <img src="img/level-cars_una-linea_color-para-fondo-oscuro.svg" alt="Level Cars" width="182" height="24">
       </a>
-
-      <nav class="nav__menu" id="menu" aria-label="Principal">
-        <ul class="nav__links">
-          <li><a href="#como-funciona">Cómo funciona</a></li>
-          <li><a href="#por-que">Por qué elegirnos</a></li>
-          <li><a href="#ubicacion">Ubicación</a></li>
-        </ul>
-        <a class="btn btn--primario nav__cta" href="#tasacion">Cotizar mi auto</a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#casos">Casos de venta</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-
-      <button class="nav__hamburguesa" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn--whatsapp btn--chico" href="https://wa.me/" data-whatsapp="nav" target="_blank" rel="noopener">
+        <svg class="icono icono--relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span>Escribinos</span>
+      </a>
     </div>
   </header>
 
   <main id="contenido">
     <!-- =========================================================
-         2. HERO
-         Foto real de la fachada. Para cambiarla, reemplazá
-         img/salon-fachada.webp y img/salon-fachada.jpg (mismo nombre).
+         HERO: la pregunta y el formulario corto
          ========================================================= -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__fondo" aria-hidden="true">
-        <picture>
-          <source srcset="img/salon-fachada.webp" type="image/webp">
-          <img src="img/salon-fachada.jpg" alt="" width="720" height="1280" fetchpriority="high">
-        </picture>
-      </div>
-
+    <section class="hero" id="vender" aria-labelledby="hero-titulo">
+      <img class="hero__marca" src="img/level-cars_isotipo_color-para-fondo-oscuro.svg" alt="" width="810" height="1168" aria-hidden="true">
       <div class="contenedor hero__grilla">
         <div class="hero__texto">
-          <p class="sobretitulo">Compramos tu auto · Tucumán</p>
-          <h1 id="hero-titulo">Vendé tu auto rápido, seguro y <span class="resaltado">al mejor valor</span> del mercado.</h1>
-          <p class="hero__bajada">En Level Cars tasamos tu vehículo en el día, nos encargamos de toda la gestoría y te ofrecemos pago inmediato o consignación.</p>
-
-          <div class="hero__acciones">
-            <a class="btn btn--primario btn--grande" href="#tasacion">
-              Quiero cotizar mi auto ahora
-              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--whatsapp btn--grande" href="https://wa.me/" data-whatsapp="hero" target="_blank" rel="noopener">
-              <svg class="icono icono--relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              Hablar por WhatsApp
-            </a>
-          </div>
+          <p class="sobretitulo">Level Cars · Tucumán</p>
+          <h1 id="hero-titulo" class="hero__titulo">¿Querés vender <span class="naranja">tu auto?</span></h1>
+          <p class="hero__bajada">Contanos qué auto tenés, de qué año y cuánto pedís. Te respondemos por WhatsApp en el día.</p>
+          <ul class="hero__garantias">
+            <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Pago inmediato o consignación</li>
+            <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Gestoría a nuestro cargo</li>
+            <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Sin costo ni compromiso</li>
+          </ul>
         </div>
 
-        <figure class="hero__foto">
-          <picture>
-            <source srcset="img/salon-fachada.webp" type="image/webp">
-            <img src="img/salon-fachada.jpg" alt="Fachada de Level Cars en Mendoza 1721, con el cartel de la marca" width="720" height="1280">
-          </picture>
-          <figcaption>
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
-            Mendoza 1721, San Miguel de Tucumán
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- Barra de confianza. REEMPLAZAR métricas si cambian (confirmar que sean reales) -->
-      <div class="contenedor">
-        <ul class="confianza" aria-label="Por qué confiar en nosotros">
-          <li>
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reloj"/></svg>
-            <span><strong>Tasación en 24 hs</strong> sin compromiso</span>
-          </li>
-          <li>
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-escudo"/></svg>
-            <span><strong>Gestoría propia</strong> transferencia segura</span>
-          </li>
-          <li>
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apreton"/></svg>
-            <span><strong>+500 operaciones</strong> cerradas</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         3. ¿CÓMO FUNCIONA?
-         ========================================================= -->
-    <section class="seccion seccion--clara" id="como-funciona" aria-labelledby="como-titulo">
-      <div class="contenedor">
-        <header class="encabezado">
-          <p class="sobretitulo">Simple y transparente</p>
-          <h2 id="como-titulo">¿Cómo funciona?</h2>
-          <p>Tres pasos y tu auto está vendido. Sin vueltas.</p>
-        </header>
-
-        <ol class="pasos">
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">01</span>
-            <span class="paso__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-formulario"/></svg></span>
-            <h3>Completás los datos de tu auto</h3>
-            <p>Marca, modelo, año y kilómetros. Si querés, sumá unas fotos. Te lleva dos minutos.</p>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">02</span>
-            <span class="paso__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-etiqueta"/></svg></span>
-            <h3>Recibís nuestra tasación real</h3>
-            <p>Un asesor te contacta por WhatsApp con una cotización basada en el mercado de hoy.</p>
-          </li>
-          <li class="paso">
-            <span class="paso__numero" aria-hidden="true">03</span>
-            <span class="paso__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-firma"/></svg></span>
-            <h3>Firmamos y cobrás en el acto</h3>
-            <p>Revisamos el auto en el salón, firmamos y te pagamos. La gestoría corre por nuestra cuenta.</p>
-          </li>
-        </ol>
-
-        <p class="centrado"><a class="btn btn--primario" href="#tasacion">Empezar mi tasación
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         4. FORMULARIO DE TASACIÓN (elemento central)
-         El envío se configura en js/config.js (ENVIO).
-         ========================================================= -->
-    <section class="seccion seccion--tasacion" id="tasacion" aria-labelledby="form-titulo">
-      <div class="contenedor contenedor--angosto">
-        <header class="encabezado encabezado--oscuro">
-          <p class="sobretitulo">Tasación gratuita</p>
-          <h2 id="form-titulo">¿Cuánto vale tu auto?</h2>
-          <p>Completá el formulario y te respondemos por WhatsApp con una tasación real.</p>
-        </header>
-
         <div class="tarjeta-form" id="tarjeta-form">
-          <form id="form-tasacion" novalidate>
-            <!-- Bloque 1: vehículo -->
-            <fieldset class="bloque">
-              <legend class="bloque__titulo"><span class="bloque__num" aria-hidden="true">1</span> Datos del vehículo</legend>
+          <ol class="pasos-form" aria-label="Pasos del formulario">
+            <li class="pasos-form__item pasos-form__item--activo" data-paso-indicador="1"><span>1</span> Tu auto</li>
+            <li class="pasos-form__item" data-paso-indicador="2"><span>2</span> Tus datos</li>
+          </ol>
 
+          <form id="form-tasacion" novalidate>
+            <!-- Paso 1: el auto y cuánto pide -->
+            <fieldset class="paso-form paso-form--activo" data-paso="1">
+              <legend class="visualmente-oculto">Paso 1 de 2: tu auto</legend>
               <div class="grilla-campos">
                 <div class="campo">
                   <label for="marca">Marca</label>
@@ -202,105 +107,50 @@
                   </datalist>
                   <p class="campo__error" id="marca-error" aria-live="polite"></p>
                 </div>
-
                 <div class="campo">
                   <label for="modelo">Modelo</label>
-                  <input id="modelo" name="modelo" type="text" autocomplete="off" placeholder="Ej.: Cronos" required maxlength="60" aria-describedby="modelo-error">
+                  <input id="modelo" name="modelo" type="text" autocomplete="off" placeholder="Ej.: Cronos 1.3" required maxlength="60" aria-describedby="modelo-error">
                   <p class="campo__error" id="modelo-error" aria-live="polite"></p>
                 </div>
-
                 <div class="campo">
                   <label for="anio">Año</label>
                   <input id="anio" name="anio" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Ej.: 2020" required aria-describedby="anio-error">
                   <p class="campo__error" id="anio-error" aria-live="polite"></p>
                 </div>
-
                 <div class="campo">
-                  <label for="version">Versión <span class="opcional">(opcional)</span></label>
-                  <input id="version" name="version" type="text" autocomplete="off" placeholder="Ej.: 1.3 Drive" maxlength="80">
-                </div>
-
-                <div class="campo">
-                  <label for="kilometraje">Kilometraje</label>
-                  <input id="kilometraje" name="kilometraje" type="text" inputmode="numeric" placeholder="Ej.: 45.000" required maxlength="9" aria-describedby="kilometraje-error">
+                  <label for="kilometraje">Kilómetros <span class="opcional">(opcional)</span></label>
+                  <input id="kilometraje" name="kilometraje" type="text" inputmode="numeric" placeholder="Ej.: 45.000" maxlength="9" aria-describedby="kilometraje-error">
                   <p class="campo__error" id="kilometraje-error" aria-live="polite"></p>
                 </div>
-
-                <div class="campo">
-                  <label for="transmision">Tipo de transmisión</label>
-                  <div class="select">
-                    <select id="transmision" name="transmision" required aria-describedby="transmision-error">
-                      <option value="" disabled selected>Elegí una opción</option>
-                      <option value="manual">Manual</option>
-                      <option value="automatica">Automática</option>
-                    </select>
+                <div class="campo campo--ancho campo--precio">
+                  <label for="precio">¿Cuánto pedís?</label>
+                  <div class="precio">
+                    <div class="moneda" role="radiogroup" aria-label="Moneda">
+                      <label class="moneda__opcion"><input type="radio" name="moneda" value="USD" checked><span>US$</span></label>
+                      <label class="moneda__opcion"><input type="radio" name="moneda" value="ARS"><span>$</span></label>
+                    </div>
+                    <input id="precio" name="precio" type="text" inputmode="numeric" placeholder="Ej.: 12.000" required maxlength="14" aria-describedby="precio-error">
                   </div>
-                  <p class="campo__error" id="transmision-error" aria-live="polite"></p>
+                  <p class="campo__error" id="precio-error" aria-live="polite"></p>
                 </div>
               </div>
-
-              <fieldset class="campo campo--pills" aria-describedby="estado-error">
-                <legend>Estado general</legend>
-                <div class="pills">
-                  <label class="pill"><input type="radio" name="estado_general" value="excelente" required><span>Excelente</span></label>
-                  <label class="pill"><input type="radio" name="estado_general" value="muy_bueno"><span>Muy bueno</span></label>
-                  <label class="pill"><input type="radio" name="estado_general" value="con_detalles"><span>Con detalles</span></label>
-                </div>
-                <p class="campo__error" id="estado-error" aria-live="polite"></p>
-              </fieldset>
+              <div class="paso-form__nav">
+                <button class="btn btn--primario btn--bloque btn--grande" type="button" data-siguiente="2">Continuar
+                  <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
             </fieldset>
 
-            <!-- Bloque 2: modalidad y contacto -->
-            <fieldset class="bloque">
-              <legend class="bloque__titulo"><span class="bloque__num" aria-hidden="true">2</span> Modalidad y contacto</legend>
-
-              <fieldset class="campo campo--pills" aria-describedby="operacion-error">
-                <legend>¿Qué querés hacer?</legend>
-                <div class="pills pills--opciones">
-                  <label class="pill pill--opcion">
-                    <input type="radio" name="operacion" value="venta_directa" required>
-                    <span><strong>Venta directa</strong><small>Te lo compramos y cobrás en el día</small></span>
-                  </label>
-                  <label class="pill pill--opcion">
-                    <input type="radio" name="operacion" value="consignacion">
-                    <span><strong>Consignación</strong><small>Lo vendemos por vos al mejor precio</small></span>
-                  </label>
-                  <label class="pill pill--opcion">
-                    <input type="radio" name="operacion" value="parte_de_pago">
-                    <span><strong>Parte de pago</strong><small>Lo entregás y cambiás por otro</small></span>
-                  </label>
-                </div>
-                <p class="campo__error" id="operacion-error" aria-live="polite"></p>
-              </fieldset>
-
-              <!-- Fotos opcionales con arrastrar y soltar -->
-              <div class="campo">
-                <span class="etiqueta" id="fotos-etiqueta">Fotos del auto <span class="opcional">(opcional, hasta 8)</span></span>
-                <label class="subida" id="subida" for="fotos">
-                  <input id="fotos" name="fotos" type="file" accept="image/*" multiple aria-labelledby="fotos-etiqueta" aria-describedby="fotos-ayuda fotos-error">
-                  <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camara"/></svg>
-                  <span class="subida__texto"><strong>Tocá para sumar fotos</strong> <span class="solo-escritorio">o arrastralas acá</span></span>
-                  <span class="subida__ayuda" id="fotos-ayuda">Frente, laterales, interior y tablero. JPG o PNG, hasta 10 MB cada una.</span>
-                </label>
-                <ul class="miniaturas" id="miniaturas" aria-label="Fotos seleccionadas"></ul>
-                <p class="campo__error" id="fotos-error" aria-live="polite"></p>
-              </div>
-
-              <div class="grilla-campos">
-                <div class="campo campo--ancho">
-                  <label for="nombre">Nombre completo</label>
+            <!-- Paso 2: contacto -->
+            <fieldset class="paso-form" data-paso="2">
+              <legend class="visualmente-oculto">Paso 2 de 2: tus datos de contacto</legend>
+              <div class="grilla-campos grilla-campos--una">
+                <div class="campo">
+                  <label for="nombre">Tu nombre</label>
                   <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Juan Pérez" required maxlength="80" aria-describedby="nombre-error">
                   <p class="campo__error" id="nombre-error" aria-live="polite"></p>
                 </div>
-
                 <div class="campo">
-                  <label for="localidad">Localidad</label>
-                  <input id="localidad" name="localidad" type="text" autocomplete="address-level2" placeholder="Ej.: Yerba Buena" required maxlength="80" aria-describedby="localidad-error">
-                  <p class="campo__error" id="localidad-error" aria-live="polite"></p>
-                </div>
-
-                <div class="campo">
-                  <label for="whatsapp">Número de WhatsApp</label>
+                  <label for="whatsapp">Tu WhatsApp</label>
                   <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 381 555-1234" required maxlength="20" aria-describedby="whatsapp-ayuda whatsapp-error">
                   <p class="campo__ayuda" id="whatsapp-ayuda">Con código de área, sin 0 ni 15.</p>
                   <p class="campo__error" id="whatsapp-error" aria-live="polite"></p>
@@ -312,18 +162,21 @@
                 <label for="sitio_web">No completar</label>
                 <input id="sitio_web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
               </div>
+
+              <p class="form__error-general" id="form-error" role="alert" hidden></p>
+
+              <div class="paso-form__nav paso-form__nav--doble">
+                <button class="btn btn--fantasma" type="button" data-anterior="1">Volver</button>
+                <button class="btn btn--primario btn--grande" type="submit" id="btn-enviar">
+                  <span class="btn__texto">Quiero vender mi auto</span>
+                  <span class="btn__cargando" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="form__legal">
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-candado"/></svg>
+                Tus datos se usan solo para contactarte. Sin compromiso.
+              </p>
             </fieldset>
-
-            <p class="form__error-general" id="form-error" role="alert" hidden></p>
-
-            <button class="btn btn--primario btn--grande btn--bloque" type="submit" id="btn-enviar">
-              <span class="btn__texto">Solicitar Tasación Gratuita</span>
-              <span class="btn__cargando" aria-hidden="true"></span>
-            </button>
-            <p class="form__legal">
-              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-candado"/></svg>
-              Tus datos se usan solo para tasar tu auto. Sin compromiso de venta.
-            </p>
           </form>
 
           <!-- Confirmación (se muestra al enviar) -->
@@ -332,193 +185,209 @@
               <circle cx="26" cy="26" r="24"/>
               <path d="M15 27l7 7 15-15"/>
             </svg>
-            <h3>¡Listo, <span id="exito-nombre">recibimos tu solicitud</span>!</h3>
-            <p>Un asesor de Level Cars va a revisar los datos de tu <strong id="exito-auto">auto</strong> y te escribe por WhatsApp.</p>
-            <ol class="exito__pasos">
-              <li><strong>Hoy:</strong> analizamos tu auto con valores reales del mercado.</li>
-              <li><strong>En menos de 24 hs:</strong> te enviamos la tasación por WhatsApp.</li>
-              <li><strong>Si te sirve:</strong> coordinamos la revisión en el salón y cerramos.</li>
-            </ol>
+            <h3>¡Gracias, <span id="exito-nombre">ya tenemos tus datos</span>!</h3>
+            <p>Un asesor de Level Cars revisa tu <strong id="exito-auto">auto</strong> y te escribe por WhatsApp en el día.</p>
             <a class="btn btn--whatsapp btn--bloque" id="exito-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
               <svg class="icono icono--relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              <span id="exito-whatsapp-texto">Enviar fotos por WhatsApp</span>
+              <span id="exito-whatsapp-texto">Mandanos fotos por WhatsApp</span>
             </a>
-            <button class="btn btn--fantasma" type="button" id="btn-otra">Cotizar otro auto</button>
+            <button class="btn btn--fantasma" type="button" id="btn-otra">Cargar otro auto</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         5. ¿POR QUÉ VENDER EN LEVEL CARS?
+         DATOS CLAVE
          ========================================================= -->
-    <section class="seccion" id="por-que" aria-labelledby="porque-titulo">
-      <div class="contenedor">
-        <header class="encabezado encabezado--oscuro">
-          <p class="sobretitulo">Tu tranquilidad primero</p>
-          <h2 id="porque-titulo">¿Por qué vender en Level&nbsp;Cars?</h2>
-        </header>
+    <section class="franja" aria-label="Lo que ofrecemos">
+      <div class="contenedor franja__grilla">
+        <div class="franja__item">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-billete"/></svg>
+          <p><strong>Pago inmediato</strong> Cobrás el mismo día que cerramos</p>
+        </div>
+        <div class="franja__item">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-firma"/></svg>
+          <p><strong>Gestoría propia</strong> Transferencia y papeles a nuestro cargo</p>
+        </div>
+        <div class="franja__item">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-escudo"/></svg>
+          <p><strong>Operación segura</strong> Todo se firma en el salón, con respaldo</p>
+        </div>
+      </div>
+    </section>
 
-        <ul class="beneficios">
-          <li class="beneficio">
-            <span class="beneficio__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-escudo"/></svg></span>
-            <h3>Seguridad jurídica y gestoría</h3>
-            <p>Hacemos la transferencia, el informe de dominio y todos los papeles. Vos no corrés ningún riesgo.</p>
+    <!-- =========================================================
+         CASOS DE VENTA (fotos de Instagram)
+         ========================================================= -->
+    <section class="seccion" id="casos" aria-labelledby="casos-titulo">
+      <div class="contenedor">
+        <header class="cabecera cabecera--fila">
+          <div>
+            <p class="sobretitulo">Casos de venta</p>
+            <h2 id="casos-titulo" class="titulo">Autos que ya pasaron por Level Cars</h2>
+          </div>
+          <a class="enlace" href="https://www.instagram.com/levelcars.ok" target="_blank" rel="noopener">Ver más en Instagram
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </header>
+        <ul class="casos">
+          <li class="caso">
+            <picture>
+              <source srcset="img/entrega-peugeot-308.webp" type="image/webp">
+              <img src="img/entrega-peugeot-308.jpg" alt="Cliente junto a su Peugeot 308 rojo frente a Level Cars" width="480" height="550" loading="lazy">
+            </picture>
+            <p><span class="caso__etiqueta">Entregado</span> Peugeot 308</p>
           </li>
-          <li class="beneficio">
-            <span class="beneficio__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-billete"/></svg></span>
-            <h3>Pago en el día</h3>
-            <p>Si aceptás la oferta, firmás y cobrás en el acto. Sin esperas ni cheques a 30 días.</p>
+          <li class="caso">
+            <picture>
+              <source srcset="img/entrega-nissan-march.webp" type="image/webp">
+              <img src="img/entrega-nissan-march.jpg" alt="Pareja recibiendo su Nissan March azul en Level Cars" width="320" height="386" loading="lazy">
+            </picture>
+            <p><span class="caso__etiqueta">Entregado</span> Nissan March</p>
           </li>
-          <li class="beneficio">
-            <span class="beneficio__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-flecha-recta"/></svg></span>
-            <h3>Sin vueltas ni intermediarios</h3>
-            <p>Tratás directo con nosotros. Nada de desconocidos en tu casa ni pruebas de manejo con extraños.</p>
+          <li class="caso">
+            <picture>
+              <source srcset="img/entrega-vw-polo.webp" type="image/webp">
+              <img src="img/entrega-vw-polo.jpg" alt="Clientes con su Volkswagen Polo gris frente al salón de Level Cars" width="322" height="386" loading="lazy">
+            </picture>
+            <p><span class="caso__etiqueta">Entregado</span> Volkswagen Polo</p>
           </li>
-          <li class="beneficio">
-            <span class="beneficio__icono" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24"><use href="#i-local"/></svg></span>
-            <h3>Atención en salón físico</h3>
-            <p>Nos encontrás en Mendoza 1721. Una agencia real, con cara visible y trayectoria en Tucumán.</p>
+          <li class="caso">
+            <picture>
+              <source srcset="img/equipo-frente.webp" type="image/webp">
+              <img src="img/equipo-frente.jpg" alt="Asesor de Level Cars frente al salón, entre dos Fiat Cronos blancos" width="440" height="445" loading="lazy">
+            </picture>
+            <p><span class="caso__etiqueta">Equipo</span> Te esperamos en el salón</p>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- =========================================================
-         6. IDENTIDAD Y PRUEBA SOCIAL
+         CÓMO FUNCIONA (foto de la fachada)
          ========================================================= -->
-    <section class="seccion seccion--clara" id="salon" aria-labelledby="salon-titulo">
-      <div class="contenedor">
-        <header class="encabezado">
-          <p class="sobretitulo">Vení a conocernos</p>
-          <h2 id="salon-titulo">Conocé nuestro salón</h2>
-          <p>Te atendemos en persona, en pleno centro de San Miguel de Tucumán.</p>
-        </header>
-
-        <!-- Galería: para sumar fotos, copiá un <figure class="galeria__item"> y cambiá
-             la imagen (guardala en /img en .webp y .jpg). -->
-        <div class="galeria">
-          <figure class="galeria__item galeria__item--alta">
-            <picture>
-              <source srcset="img/salon-fachada.webp" type="image/webp">
-              <img src="img/salon-fachada.jpg" alt="Frente de Level Cars con el cartel naranja y blanco de la marca" width="720" height="1280" loading="lazy">
-            </picture>
-            <figcaption>Nuestra fachada en Mendoza 1721</figcaption>
-          </figure>
-          <figure class="galeria__item galeria__item--alta">
-            <picture>
-              <source srcset="img/salon-interior.webp" type="image/webp">
-              <img src="img/salon-interior.jpg" alt="Interior del salón de Level Cars con autos exhibidos" width="720" height="1280" loading="lazy">
-            </picture>
-            <figcaption>Salón y área de revisión</figcaption>
-          </figure>
-          <div class="galeria__item galeria__marca">
-            <img src="img/level-cars_isotipo_color-para-fondo-oscuro.svg" alt="" width="64" height="92" loading="lazy">
-            <p class="galeria__marca-titulo">Atención personalizada</p>
-            <p>Traé tu auto y lo tasamos en el momento, con un asesor a tu lado.</p>
-            <a class="enlace-flecha" href="#ubicacion">Cómo llegar
-              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
+    <section class="seccion seccion--superficie" id="como-funciona" aria-labelledby="proceso-titulo">
+      <div class="contenedor proceso">
+        <figure class="proceso__foto">
+          <picture>
+            <source srcset="img/salon-fachada.webp" type="image/webp">
+            <img src="img/salon-fachada.jpg" alt="Fachada del salón de Level Cars en Mendoza 1721" width="720" height="1280" loading="lazy">
+          </picture>
+        </figure>
+        <div class="proceso__texto">
+          <p class="sobretitulo">Cómo funciona</p>
+          <h2 id="proceso-titulo" class="titulo">Vendé en tres pasos</h2>
+          <ol class="pasos">
+            <li>
+              <span class="pasos__numero">1</span>
+              <div><h3>Contanos de tu auto</h3><p>Marca, modelo, año y cuánto pedís. Te lleva un minuto.</p></div>
+            </li>
+            <li>
+              <span class="pasos__numero">2</span>
+              <div><h3>Te escribimos por WhatsApp</h3><p>Te damos una respuesta real y coordinamos la revisión en el salón.</p></div>
+            </li>
+            <li>
+              <span class="pasos__numero">3</span>
+              <div><h3>Cerramos y cobrás</h3><p>Pago inmediato o consignación. Nos ocupamos de la transferencia.</p></div>
+            </li>
+          </ol>
+          <a class="btn btn--primario btn--grande" href="#vender">Quiero vender mi auto</a>
         </div>
-
-        <!-- Reseñas. REEMPLAZAR por reseñas REALES de Google (nombre, fecha y texto
-             tal cual figuran). Estas tres son de EJEMPLO y no deben publicarse. -->
-        <div class="resenas-encabezado">
-          <h3>Lo que dicen nuestros clientes</h3>
-          <p class="resenas-puntaje">
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <span>5,0 en Google</span>
-          </p>
-        </div>
-        <ul class="resenas">
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">MG</span>
-              <div>
-                <p class="resena__nombre">Mariana G.</p>
-                <p class="resena__fecha">Hace 2 semanas</p>
-              </div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Vendí mi Gol Trend en el día. Me pasaron la tasación por WhatsApp a la mañana y a la tarde ya tenía la plata. Súper prolijos con los papeles.</p>
-          </li>
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">LR</span>
-              <div>
-                <p class="resena__nombre">Lucas R.</p>
-                <p class="resena__fecha">Hace 1 mes</p>
-              </div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Dejé mi camioneta en consignación y la vendieron mejor de lo que esperaba. Me tuvieron al tanto de cada consulta. Muy recomendables.</p>
-          </li>
-          <li class="resena">
-            <div class="resena__cabecera">
-              <span class="resena__avatar" aria-hidden="true">SP</span>
-              <div>
-                <p class="resena__nombre">Silvia P.</p>
-                <p class="resena__fecha">Hace 2 meses</p>
-              </div>
-              <svg class="resena__google" viewBox="0 0 24 24" aria-label="Reseña de Google" role="img"><use href="#i-google"/></svg>
-            </div>
-            <span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <p>Entregué mi auto como parte de pago y se encargaron de toda la transferencia. Atención de diez, trato claro y sin vueltas.</p>
-          </li>
-        </ul>
       </div>
     </section>
 
     <!-- =========================================================
-         7. UBICACIÓN
+         QUIÉNES SOMOS
          ========================================================= -->
-    <section class="seccion" id="ubicacion" aria-labelledby="ubicacion-titulo">
+    <section class="seccion" id="nosotros" aria-labelledby="nosotros-titulo">
       <div class="contenedor">
-        <div class="ubicacion">
-          <div class="ubicacion__datos">
-            <p class="sobretitulo">Ubicación</p>
-            <h2 id="ubicacion-titulo">Te esperamos en el salón</h2>
-            <ul class="datos">
-              <li>
-                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
-                <div><strong>Dirección</strong><span>Mendoza 1721, San Miguel de Tucumán</span></div>
-              </li>
-              <li>
-                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reloj"/></svg>
-                <!-- REEMPLAZAR: horarios reales de atención -->
-                <div><strong>Horarios</strong><span>Lunes a viernes de 9 a 13 y de 17 a 21 hs<br>Sábados de 9 a 13 hs</span></div>
-              </li>
-              <li>
-                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-telefono"/></svg>
-                <!-- El teléfono se completa solo desde js/config.js (WHATSAPP_NUMERO) -->
-                <div><strong>Teléfono y WhatsApp</strong><a href="https://wa.me/" data-whatsapp="ubicacion" data-telefono target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
-              </li>
-              <li>
-                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
-                <div><strong>Instagram</strong><a href="https://www.instagram.com/levelcars.ok" target="_blank" rel="noopener">@levelcars.ok</a></div>
-              </li>
-            </ul>
-            <a class="btn btn--secundario" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mendoza+1721,+San+Miguel+de+Tucum%C3%A1n,+Tucum%C3%A1n" target="_blank" rel="noopener">
-              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruta"/></svg>
-              Cómo llegar
+        <header class="cabecera nosotros__cabecera">
+          <p class="sobretitulo">Quiénes somos</p>
+          <h2 id="nosotros-titulo" class="titulo">La confianza es lo primero</h2>
+          <p class="texto-suave">Somos Level Cars, una agencia de autos en San Miguel de Tucumán. Trabajamos cara a cara, con reglas claras y todo por escrito, porque sabemos que vender o cambiar tu auto es una decisión importante. Por eso te acompañamos en cada paso, de la primera consulta hasta que firmás.</p>
+        </header>
+        <div class="pilares">
+          <article class="pilar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-firma"/></svg>
+            <h3>Todos los trámites</h3>
+            <p>Hacemos todos los papeles con nuestro gestor y nos encargamos de que el auto salga transferido. Vos no hacés filas ni trámites.</p>
+          </article>
+          <article class="pilar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-local"/></svg>
+            <h3>Cambiá tu auto</h3>
+            <p>Si querés cambiarlo, en el salón tenés opciones. Recibimos tu usado como parte de pago, y también motos.</p>
+          </article>
+          <article class="pilar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-billete"/></svg>
+            <h3>Financiación</h3>
+            <p>Ofrecemos financiación para que pases a tu próximo auto sin vueltas. Consultanos las opciones del momento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACTO
+         ========================================================= -->
+    <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contenedor contacto">
+        <div class="contacto__datos">
+          <p class="sobretitulo">Contacto</p>
+          <h2 id="contacto-titulo" class="titulo">Hablemos de tu auto</h2>
+          <p class="texto-suave">Escribinos, llamanos o vení al salón. Te atendemos personalmente.</p>
+
+          <div class="canales">
+            <a class="canal canal--whatsapp" href="https://wa.me/" data-whatsapp="contacto" target="_blank" rel="noopener">
+              <svg class="icono icono--relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span><strong>WhatsApp</strong> Respuesta en el día</span>
+            </a>
+            <!-- El número sale de js/config.js (WHATSAPP_NUMERO / TELEFONO_VISIBLE) -->
+            <a class="canal" href="tel:+5493814644298" data-llamar>
+              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-telefono"/></svg>
+              <span><strong>Llamar</strong> <span data-telefono-texto>381 464-4298</span></span>
+            </a>
+            <a class="canal" href="https://www.instagram.com/levelcars.ok" target="_blank" rel="noopener">
+              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+              <span><strong>Instagram</strong> @levelcars.ok</span>
             </a>
           </div>
 
-          <!-- Mapa: para cambiarlo, en Google Maps buscá el local > Compartir >
-               Insertar un mapa y reemplazá el src del iframe. -->
-          <div class="ubicacion__mapa">
-            <div class="mapa__respaldo" aria-hidden="true">
-              <svg class="icono" viewBox="0 0 24 24"><use href="#i-pin"/></svg>
-              <strong>Mendoza 1721</strong>
-              <span>San Miguel de Tucumán</span>
+          <dl class="datos">
+            <div>
+              <dt><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Salón</dt>
+              <dd>Mendoza 1721, San Miguel de Tucumán · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Mendoza+1721,+San+Miguel+de+Tucum%C3%A1n,+Tucum%C3%A1n" target="_blank" rel="noopener">Cómo llegar</a></dd>
             </div>
-            <iframe
-              title="Mapa: Level Cars, Mendoza 1721, San Miguel de Tucumán"
-              src="https://www.google.com/maps?q=Mendoza+1721,+San+Miguel+de+Tucum%C3%A1n,+Tucum%C3%A1n&amp;output=embed"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          </div>
+            <div>
+              <dt><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reloj"/></svg> Horarios</dt>
+              <!-- REEMPLAZAR: horarios reales de atención -->
+              <dd>Lunes a viernes de 9 a 13 y de 17 a 21 hs · Sábados de 9 a 13 hs</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="contacto__foto">
+          <picture>
+            <source srcset="img/salon-interior.webp" type="image/webp">
+            <img src="img/salon-interior.jpg" alt="Interior del salón de Level Cars con autos exhibidos" width="720" height="1280" loading="lazy">
+          </picture>
+          <figcaption>Nuestro salón en Mendoza 1721</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CIERRE
+         ========================================================= -->
+    <section class="cierre" aria-labelledby="cierre-titulo">
+      <div class="contenedor cierre__fila">
+        <div>
+          <h2 id="cierre-titulo" class="cierre__titulo">¿Querés vender tu auto?</h2>
+          <p>Contanos qué auto tenés y cuánto pedís. Te respondemos en el día.</p>
+        </div>
+        <div class="cierre__acciones">
+          <a class="btn btn--primario btn--grande" href="#vender">Vender mi auto</a>
+          <a class="btn btn--claro btn--grande" href="https://wa.me/" data-whatsapp="cierre" target="_blank" rel="noopener">
+            <svg class="icono icono--relleno" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            WhatsApp</a>
         </div>
       </div>
     </section>
@@ -526,27 +395,23 @@
 
   <footer class="pie">
     <div class="contenedor pie__fila">
-      <img src="img/level-cars_una-linea_color-para-fondo-oscuro.svg" alt="Level Cars" width="182" height="24" loading="lazy">
+      <img src="img/level-cars_una-linea_color-para-fondo-oscuro.svg" alt="Level Cars" width="152" height="20" loading="lazy">
       <p>Mendoza 1721 · San Miguel de Tucumán · <a href="https://www.instagram.com/levelcars.ok" target="_blank" rel="noopener">@levelcars.ok</a></p>
-      <p class="pie__legal">© <span id="anio-actual">2026</span> Level Cars. Todos los derechos reservados.</p>
+      <p>© <span id="anio-actual">2026</span> Level Cars</p>
     </div>
   </footer>
 
-  <!-- =========================================================
-       8. BOTÓN FLOTANTE DE WHATSAPP
-       ========================================================= -->
+  <!-- Botón flotante de WhatsApp -->
   <a class="whatsapp-flotante" href="https://wa.me/" data-whatsapp="flotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-    <span class="whatsapp-flotante__texto">¿Consultas?</span>
   </a>
 
-  <!-- Íconos (trazos simples, estilo de línea) -->
+  <!-- Íconos -->
   <svg class="sprite" width="0" height="0" aria-hidden="true">
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.1-1.47-1.1-2.81s.7-1.99.95-2.27c.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.48.24.56.8 1.94.86 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.420 1.3-1.950 1.35-.5.05-.97.23-3.270-.68-2.770-1.090-4.520-3.920-4.660-4.100-.13-.18-1.1-1.470-1.1-2.810s.7-1.990.95-2.270c.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.48.24.56.8 1.940.86 2.080.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.170 1.520 1.900 1.050.93 1.930 1.220 2.200 1.360.27.14.43.11.59-.07.16-.18.68-.79.86-1.070.18-.27.36-.23.61-.14.25.09 1.590.75 1.860.89.27.14.45.2.52.32.07.11.07.66-.17 1.320Z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-apreton" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.6-4.6a2 2 0 0 0 0-2.8l-3.9-3.9a2 2 0 0 0-2.4-.3L10 8.5"/><path d="m3 11 4.5-4.5L10 8.5l-2.6 2.6a1.5 1.5 0 0 0 2.1 2.1L12 11"/><path d="m3 11 6.5 6.5M14 14l2 2M12 16l1.5 1.5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.900 7.5-9.500V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-formulario" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
     <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
     <symbol id="i-firma" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M14.5 4.5a2.1 2.1 0 0 1 3 3L8 17l-4 1 1-4 9.5-9.5Z"/></symbol>
@@ -558,7 +423,6 @@
     <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
     <symbol id="i-ruta" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></symbol>
-    <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.9a5.04 5.04 0 0 1-2.19 3.31v2.77h3.55c2.08-1.92 3.24-4.74 3.24-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.55-2.77c-.99.66-2.24 1.06-3.73 1.06-2.87 0-5.3-1.94-6.16-4.54H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.96 10.96 0 0 0 12 1 11 11 0 0 0 2.18 7.07l3.66 2.84C6.7 7.31 9.13 5.38 12 5.38Z"/></symbol>
   </svg>
 </body>
 </html>

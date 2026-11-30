@@ -35,12 +35,13 @@ Se configura en `js/config.js` → `ENVIO.modo`:
 | Modo | Qué hace |
 |------|----------|
 | `whatsapp` (por defecto) | Sin backend: al enviar se abre WhatsApp con todos los datos escritos. |
-| `supabase` | Guarda la solicitud en la base del panel (tabla `solicitudes_tasacion`). Requiere aplicar la migración `supabase/migrations/20261128000015_solicitudes_tasacion.sql` y completar la URL y la clave **publicable**. |
-| `endpoint` | POST multipart (con las fotos) a cualquier URL: Formspree, Make, n8n, un backend propio. |
+| `supabase` | Guarda la solicitud en la base del panel (tabla `solicitudes_tasacion`). Requiere aplicar las migraciones `20261128000015_solicitudes_tasacion.sql` y `20261130000016_tasacion_precio_pedido.sql` (carpeta `supabase/migrations`) y completar la URL y la clave **publicable**. |
+| `endpoint` | POST multipart a cualquier URL: Formspree, Make, n8n, un backend propio. |
 
 En modo `supabase` el visitante solo puede llamar a la función `solicitar_tasacion`, que valida
 los datos y limita los envíos (3 por número por hora, 120 por hora en total). No puede leer nada.
-Las fotos no se suben a la base: la confirmación invita a mandarlas por WhatsApp.
+El formulario pide marca, modelo, año, kilómetros (opcional), cuánto pide el cliente (en US$ o $),
+nombre y WhatsApp. Las fotos no se suben: la confirmación invita a mandarlas por WhatsApp.
 
 ## Antes de publicar
 
