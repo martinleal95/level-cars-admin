@@ -6,10 +6,10 @@ window.LEVEL_CARS = {
   /* REEMPLAZAR: número de WhatsApp de la concesionaria, solo dígitos,
      con código de país (54), el 9 de celulares y código de área, sin 0 ni 15.
      Ejemplo para Tucumán: 381 555-1234  ->  "5493815551234" */
-  WHATSAPP_NUMERO: "5493810000000",
+  WHATSAPP_NUMERO: "5493814644298",
 
   /* Cómo se ve el teléfono en la sección Ubicación. REEMPLAZAR. */
-  TELEFONO_VISIBLE: "381 000-0000",
+  TELEFONO_VISIBLE: "381 464-4298",
 
   /* Mensaje que aparece escrito al abrir WhatsApp desde los botones. */
   WHATSAPP_MENSAJE: "Hola Level Cars, quiero cotizar mi auto.",
